@@ -252,10 +252,10 @@ export function drawCockpit(ctx, W, H, game) {
   ctx.moveTo(W * 0.46, dashY + 8);
   ctx.quadraticCurveTo(W / 2, H * 0.555, W * 0.54, dashY + 8);
   ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "rgba(35,40,46,.22)";
-  ctx.beginPath(); ctx.ellipse(W / 2, H * 0.565, W * 0.13, H * 0.045, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "rgba(35,40,46,.45)"; ctx.lineWidth = 4;
-  const blade = Math.cos(p.propPhase) * W * 0.12;
+  ctx.fillStyle = "rgba(35,40,46,.13)";
+  ctx.beginPath(); ctx.ellipse(W / 2, H * 0.565, W * 0.09, H * 0.032, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(35,40,46,.4)"; ctx.lineWidth = 4;
+  const blade = Math.cos(p.propPhase) * W * 0.085;
   ctx.beginPath(); ctx.moveTo(W / 2 - blade, H * 0.565); ctx.lineTo(W / 2 + blade, H * 0.565); ctx.stroke();
   ctx.fillStyle = "#c8452c";
   ctx.beginPath(); ctx.ellipse(W / 2, H * 0.565, 14, 11, 0, 0, Math.PI * 2); ctx.fill();

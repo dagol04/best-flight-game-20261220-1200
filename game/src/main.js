@@ -377,7 +377,7 @@ function applyShotPreset(name) {
     game.score = 0;
     game.time = 54;
     game.fuel = 17;
-    Object.assign(game.plane, { x: 260, y: 330, z: -1650, heading: -0.16, pitch: -0.06, roll: -0.18, speed: 57, throttle: 0.38 });
+    Object.assign(game.plane, { x: 430, y: 285, z: -1380, heading: -0.3, pitch: -0.06, roll: -0.2, speed: 57, throttle: 0.38 });
     game.camera = makeCamera();
     updateCamera(game.camera, game.plane, game.mode, 1);
     say("Runway 36 ahead — gear down, gentle sink", 9);
