@@ -1,0 +1,29 @@
+/* Kestrel Ridge page shell: the canvas is the whole game. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #0b1626;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 10%, #16324f 0%, #0b1626 70%);
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .55);
+  cursor: crosshair;
+  touch-action: none;
+}
+#hint {
+  position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+  color: rgba(220, 236, 255, .75); font-size: 13px; letter-spacing: .02em;
+  pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.8);
+  white-space: nowrap;
+}
+#hint b { color: #ffd97a; font-weight: 600; }
