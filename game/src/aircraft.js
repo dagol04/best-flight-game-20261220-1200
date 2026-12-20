@@ -49,6 +49,7 @@ export function stepAircraft(p, controls, dt, fuel) {
   let accel = (thrustSpeed - p.speed) * (fuel > 0 ? 0.16 : 0.05);
   accel -= Math.sin(p.pitch) * 9.81 * 0.92;
   accel -= Math.abs(p.roll) * 2.4;
+  if (!p.gearDown && !p.onGround) accel += 1.6; // clean airframe, less drag
   if (controls.brake) accel -= 14;
   if (p.onGround) accel -= p.speed * 0.12 + (controls.brake ? 10 : 0);
   p.speed = clamp(p.speed + accel * dt, 0, 128);

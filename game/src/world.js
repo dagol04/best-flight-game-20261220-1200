@@ -58,7 +58,7 @@ export function buildScenery() {
     const x = (rnd() - 0.5) * 3600;
     const z = (rnd() - 0.5) * 5600;
     if (Math.abs(x) < 220 && Math.abs(z) < 800) continue;
-    farms.push({ x, z, w: 160 + rnd() * 260, d: 140 + rnd() * 240, rot: rnd() * 0.9 - 0.45, tone: rnd() });
+    farms.push({ x, z, w: 120 + rnd() * 180, d: 110 + rnd() * 170, rot: rnd() * 0.9 - 0.45, tone: rnd() });
   }
   const clouds = [];
   for (let i = 0; i < 70; i++) {

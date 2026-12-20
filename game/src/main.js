@@ -64,6 +64,7 @@ function startMission(index) {
   game.prevRingSide = null;
   game.palette = game.mission.id === "landing" ? "dusk" : "day";
   game.camera = makeCamera();
+  game.autopilot = false;
   game.phase = "flying";
   say(game.mission.brief, 5);
 }
@@ -181,7 +182,7 @@ function autopilotControls() {
     roll: Math.max(-1, Math.min(1, dh * 1.7)),
     pitch: Math.max(-1, Math.min(1, (desiredPitch - p.pitch) * 3.2)),
     yaw: 0,
-    throttleDelta: p.speed < 66 ? 0.4 : p.speed > 84 ? -0.4 : 0,
+    throttleDelta: p.speed < 60 ? 0.4 : p.speed > 72 ? -0.5 : 0,
     brake: false,
   };
 }
@@ -189,7 +190,11 @@ function autopilotControls() {
 function step(dt) {
   const pressed = input.takePressed();
   if (pressed.has("h")) game.help = !game.help;
-  if (pressed.has("m")) say(audio.setMuted(!game.muted) ? "Sound off" : "Sound on", 1.6), game.muted = !game.muted;
+  if (pressed.has("m")) {
+    game.muted = !game.muted;
+    audio.setMuted(game.muted);
+    say(game.muted ? "Sound off" : "Sound on", 1.6);
+  }
   if (pressed.has("c") && game.phase === "flying") {
     game.mode = game.mode === "chase" ? "cockpit" : "chase";
     say(game.mode === "cockpit" ? "Cockpit view" : "Chase view", 1.6);
@@ -377,7 +382,7 @@ function applyShotPreset(name) {
     updateCamera(game.camera, game.plane, game.mode, 1);
     say("Runway 36 ahead — gear down, gentle sink", 9);
   } else if (name === "title") {
-    Object.assign(game.plane, { x: -500, y: 360, z: -900, heading: 0.5, speed: 68 });
+    Object.assign(game.plane, { x: 0, y: 300, z: -1750, heading: 0, pitch: 0, roll: 0, speed: 66, throttle: 0.66 });
     updateCamera(game.camera, game.plane, game.mode, 1);
   }
 }

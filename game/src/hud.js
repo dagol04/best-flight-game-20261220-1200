@@ -164,7 +164,7 @@ export function drawHud(ctx, W, H, game) {
   tape(ctx, 22, H * 0.3, 230, knots, 10, (v) => String(v), "KNOTS", knots < 52 ? "#ff8a6a" : AMBER);
   tape(ctx, W - 114, H * 0.3, 230, feet, 200, (v) => String(v), "ALT FT", "#9fe0b0");
   text(ctx, `AGL ${Math.round(agl)} ft`, W - 68, H * 0.3 + 278, 13.5, agl < 160 ? "#ff9a7a" : INK, "center", 700);
-  horizon(ctx, 92, H - 118, 56, p);
+  if (game.mode !== "cockpit") horizon(ctx, 92, H - 118, 56, p);
 
   // Score block, top left.
   panel(ctx, 22, 16, 248, 108);
@@ -191,14 +191,16 @@ export function drawHud(ctx, W, H, game) {
     text(ctx, "runway 36 · gentle touchdown", W - 252, 94, 14.5, INK, "left", 600);
   }
 
-  // Engine and airframe bars, bottom centre-left.
+  // Engine and airframe bars, bottom centre-left (the cockpit panel
+  // carries its own gauges, so chase view only).
+  if (game.mode !== "cockpit") {
   panel(ctx, 178, H - 104, 330, 86);
   bar(ctx, 196, H - 80, 190, "THR", p.throttle, AMBER);
   bar(ctx, 196, H - 54, 190, "FUEL", game.fuel / game.mission.fuel, "#6fc7e8");
   bar(ctx, 196, H - 28, 190, "HULL", game.hull / 100, "#7ed491");
   text(ctx, `${Math.round(p.throttle * 100)}%`, 492, H - 80, 13, INK, "right", 700);
-
   minimap(ctx, W - 196, H - 196, 174, game);
+  }
 
   // Warnings and transient messages.
   if (p.stalled && game.phase === "flying") {
@@ -210,8 +212,11 @@ export function drawHud(ctx, W, H, game) {
     text(ctx, "SINK RATE", W / 2, H * 0.24, 24, "#ffb52e", "center", 800);
   }
   if (game.message && game.messageUntil > game.time) {
-    panel(ctx, W / 2 - 240, H * 0.78, 480, 48, 24);
-    text(ctx, game.message, W / 2, H * 0.78 + 24, 19, "#fff3d6", "center", 700);
+    const my = game.mode === "cockpit" ? H * 0.6 : H * 0.78;
+    ctx.font = "700 19px system-ui, sans-serif";
+    const mw = Math.min(W - 90, Math.max(480, ctx.measureText(game.message).width + 72));
+    panel(ctx, W / 2 - mw / 2, my, mw, 48, 24);
+    text(ctx, game.message, W / 2, my + 24, 19, "#fff3d6", "center", 700);
   }
   // Centre flight-path marker.
   ctx.strokeStyle = "rgba(255,220,140,.85)";
@@ -239,13 +244,21 @@ export function drawCockpit(ctx, W, H, game) {
   // Engine cowling and prop blur over the nose.
   ctx.fillStyle = "#1b7a86";
   ctx.beginPath();
-  ctx.moveTo(W * 0.4, dashY + 6);
-  ctx.quadraticCurveTo(W / 2, H * 0.6, W * 0.6, dashY + 6);
+  ctx.moveTo(W * 0.38, dashY + 10);
+  ctx.quadraticCurveTo(W / 2, H * 0.52, W * 0.62, dashY + 10);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#f2e7cf";
+  ctx.beginPath();
+  ctx.moveTo(W * 0.46, dashY + 8);
+  ctx.quadraticCurveTo(W / 2, H * 0.555, W * 0.54, dashY + 8);
   ctx.closePath(); ctx.fill();
   ctx.fillStyle = "rgba(35,40,46,.22)";
-  ctx.beginPath(); ctx.ellipse(W / 2, H * 0.615, W * 0.115, H * 0.035, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(W / 2, H * 0.565, W * 0.13, H * 0.045, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(35,40,46,.45)"; ctx.lineWidth = 4;
+  const blade = Math.cos(p.propPhase) * W * 0.12;
+  ctx.beginPath(); ctx.moveTo(W / 2 - blade, H * 0.565); ctx.lineTo(W / 2 + blade, H * 0.565); ctx.stroke();
   ctx.fillStyle = "#c8452c";
-  ctx.beginPath(); ctx.ellipse(W / 2, H * 0.615, 13, 10, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(W / 2, H * 0.565, 14, 11, 0, 0, Math.PI * 2); ctx.fill();
 
   // Panel.
   const grad = ctx.createLinearGradient(0, dashY, 0, H);

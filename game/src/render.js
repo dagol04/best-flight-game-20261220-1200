@@ -158,7 +158,7 @@ function drawTerrain(ctx, project, plane, palette) {
 }
 
 function drawFarms(ctx, project, farms, plane) {
-  const tones = ["#c9b458", "#a8bf5e", "#8fae4e", "#d8c47a", "#7d9c52"];
+  const tones = ["rgba(201,180,88,.62)", "rgba(168,191,94,.62)", "rgba(143,174,78,.62)", "rgba(216,196,122,.58)", "rgba(125,156,82,.62)"];
   for (const f of farms) {
     if (Math.hypot(f.x - plane.x, f.z - plane.z) > 3200) continue;
     const cos = Math.cos(f.rot), sin = Math.sin(f.rot);
@@ -271,7 +271,7 @@ function drawTreesAndHouses(ctx, project, scenery, plane) {
       ctx.closePath();
       ctx.fill();
     } else {
-      const s = 17, wallH = 9;
+      const s = 11, wallH = 8;
       const cos = Math.cos(item.rot), sin = Math.sin(item.rot);
       const corner = (a, b, up) => {
         const x = item.x + a * s * cos - b * s * sin;
